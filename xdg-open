@@ -286,6 +286,8 @@ if [ "$is_file_url" = "1" ] || [ -z "$scheme" ]; then
 
   if [ ! -r "$file" ]; then exit "5"; fi
 
+  if ! command -v "file" > "/dev/null"; then exit "3"; fi
+
   mime="$(file --brief --dereference --mime-type "$file" 2> "/dev/null")"
   mime="${mime%%";"*}"
 else
@@ -304,7 +306,7 @@ case "$mime" in
   *"/"*)
   ;;
   *)
-    exit "3"
+    exit "4"
   ;;
 esac
 
