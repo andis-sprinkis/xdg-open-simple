@@ -258,9 +258,31 @@ if [ "$is_file_url" = "1" ] || [ -z "$scheme" ]; then
     if [ "$file" ]; then
       file="${file%%#*}"
       file="${file%%"?"*}"
-      file="$(echo "$file" | LC_ALL="C" sed -e 's/%\([a-f0-9A-F]\{2\}\)/\\x\1/g')"
-      # shellcheck disable=SC2059
-      file="$(printf '%b' "$file")"
+      file="$(printf '%s' "$file" | LC_ALL="C" sed 's/\\/\\\\/g')"
+
+      while :; do
+        case "$file" in
+          *%[0-9A-Fa-f][0-9A-Fa-f]*)
+            prefix="${file%%"%"[0-9A-Fa-f][0-9A-Fa-f]*}"
+
+            tail="${file#"$prefix"%}"
+
+            hex="$(printf "%.2s" "$tail")"
+
+            if [ "$hex" = "00" ]; then exit "1"; fi
+
+            rest="${tail#"$hex"}"
+
+            file="${prefix}\\0$(printf "%03o" "$((0x$hex))")${rest}"
+          ;;
+          *)
+            break
+          ;;
+        esac
+      done
+
+      file="$(printf '%bx' "$file")"
+      file="${file%x}"
     fi
   fi
 
