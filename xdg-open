@@ -260,7 +260,7 @@ if [ "$is_file_url" = "1" ] || [ -z "$scheme" ]; then
       file="${file%%"?"*}"
       file="$(echo "$file" | LC_ALL="C" sed -e 's/%\([a-f0-9A-F]\{2\}\)/\\x\1/g')"
       # shellcheck disable=SC2059
-      file="$(printf "$file")"
+      file="$(printf '%b' "$file")"
     fi
   fi
 
