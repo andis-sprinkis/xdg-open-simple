@@ -267,7 +267,7 @@ if [ "$is_file_url" = "1" ] || [ -z "$scheme" ]; then
   if [ "$file" != "${file#"-"}" ]; then file="./${file}"; fi
 
   if [ "$is_wsl" = "1" ]; then
-    file="$(wslpath -aw "$file")"
+    file="$(set +e; wslpath -aw "$file"; set -e)"
 
     if [ ! "$file" ]; then exit "2"; fi
 
@@ -278,7 +278,7 @@ if [ "$is_file_url" = "1" ] || [ -z "$scheme" ]; then
     exit "4"
   fi
 
-  file="$(readlink -f "$file")"
+  file="$(set +e; readlink -f "$file"; set -e)"
 
   if [ ! -e "$file" ]; then exit "2"; fi
 
