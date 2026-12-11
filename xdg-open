@@ -271,7 +271,9 @@ if [ "$is_file_url" = "1" ] || [ -z "$scheme" ]; then
 
     file="$(set +e; wslpath -aw "$file"; set -e)"
 
-    if [ ! "$file" ]; then exit "2"; fi
+    if [ ! -e "$file" ]; then exit "2"; fi
+
+    if [ ! -r "$file" ]; then exit "5"; fi
 
     if ! command -v "explorer.exe" > "/dev/null"; then exit "3"; fi
 
