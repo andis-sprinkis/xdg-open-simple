@@ -169,7 +169,7 @@ open() {
   for id in $ids; do
     IFS="$IFS_"
 
-    if echo "$prev_ids" | grep -xq "$id"; then continue; fi
+    if printf '%s\n' "$prev_ids" | grep -Fxq "$id"; then continue; fi
 
     prev_ids="${prev_ids}${prev_ids:+"$NL"}${id}"
 
