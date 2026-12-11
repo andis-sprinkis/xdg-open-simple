@@ -267,6 +267,8 @@ if [ "$is_file_url" = "1" ] || [ -z "$scheme" ]; then
   if [ "$file" != "${file#"-"}" ]; then file="./${file}"; fi
 
   if [ "$is_wsl" = "1" ]; then
+    if ! command -v "wslpath" > "/dev/null"; then exit "3"; fi
+
     file="$(set +e; wslpath -aw "$file"; set -e)"
 
     if [ ! "$file" ]; then exit "2"; fi
